@@ -1,47 +1,126 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace;
-  --color-paper: #f5f3ee;
-  --color-ink: #1c1b19;
-  --color-muted: #5f5b54;
-  --color-line: #dcd7cc;
-  --color-accent: #1f6f4a;
-  --color-paper-dark: #141513;
-  --color-ink-dark: #e8e6e1;
-  --color-muted-dark: #a19d95;
-  --color-line-dark: #2c2e2a;
-  --color-accent-dark: #6fcf97;
+:root {
+  --bg: #f3f0e8;
+  --surface: #fbf9f4;
+  --raised: #e9e4d8;
+  --text: #171614;
+  --muted: #66625a;
+  --line: #d9d3c5;
+  --accent: #e0531f;
+  --accent-soft: #e0531f1f;
+}
+
+.dark {
+  --bg: #0e0e0d;
+  --surface: #161614;
+  --raised: #22211e;
+  --text: #f0ede6;
+  --muted: #9a958b;
+  --line: #2a2926;
+  --accent: #ff6b35;
+  --accent-soft: #ff6b3524;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Inter Variable', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
 }
 
 @layer base {
   html {
-    @apply bg-paper text-ink antialiased dark:bg-paper-dark dark:text-ink-dark;
+    @apply bg-bg font-sans text-text antialiased;
     scroll-behavior: smooth;
+    transition: background-color 0.25s ease;
   }
   ::selection {
-    @apply bg-accent text-paper dark:bg-accent-dark dark:text-paper-dark;
+    @apply bg-accent text-bg;
   }
-  a:focus-visible,
-  button:focus-visible {
-    @apply outline-2 outline-offset-2 outline-accent dark:outline-accent-dark;
+  :focus-visible {
+    @apply rounded-sm outline-2 outline-offset-4 outline-accent;
   }
 }
 
 @layer components {
-  .label {
-    @apply font-mono text-xs tracking-wide text-muted uppercase dark:text-muted-dark;
+  .eyebrow {
+    @apply font-mono text-[0.72rem] font-medium tracking-[0.14em] text-muted uppercase;
+  }
+  .chip {
+    @apply rounded-full border border-line px-3 py-1 font-mono text-[0.72rem] text-muted;
   }
   .link {
-    @apply underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-accent dark:decoration-line-dark dark:hover:decoration-accent-dark;
+    @apply underline decoration-line decoration-1 underline-offset-[5px] transition-colors hover:text-accent hover:decoration-accent;
+  }
+  .section-title {
+    @apply font-display text-3xl font-semibold tracking-tight sm:text-4xl;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, #000 30%, transparent 75%);
   }
   .prose-case h2 {
-    @apply mt-10 mb-3 text-lg font-semibold;
+    @apply mt-12 mb-4 font-display text-2xl font-semibold tracking-tight;
   }
   .prose-case p {
-    @apply mb-4 leading-relaxed text-ink/90 dark:text-ink-dark/90;
+    @apply mb-5 text-[1.05rem] leading-[1.75] text-text/85;
   }
+  .prose-case ul {
+    @apply mb-5 space-y-3;
+  }
+  .prose-case li {
+    @apply relative pl-5 text-[1.05rem] leading-[1.75] text-text/85;
+  }
+  .prose-case li::before {
+    content: '';
+    @apply absolute top-[0.8em] left-0 size-1.5 rounded-full bg-accent;
+  }
+  .prose-case strong {
+    @apply font-semibold text-text;
+  }
+  .prose-case code {
+    @apply rounded bg-raised px-1.5 py-0.5 font-mono text-[0.88em];
+  }
+}
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, #22c55e 55%, transparent); }
+  50% { box-shadow: 0 0 0 6px transparent; }
+}
+.status-dot {
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .status-dot { animation: none; }
 }

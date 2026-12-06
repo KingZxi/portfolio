@@ -50,17 +50,45 @@ export const education = {
   when: '2021 to 2025',
 };
 
-export const otherWork = [
+export const moreProjects: {
+  title: string;
+  year: string;
+  text: string;
+  stack: string;
+  tag?: string;
+  href?: string;
+}[] = [
   {
     title: 'Project Run',
+    year: '2026',
     tag: 'In progress',
-    text: 'A co-op rogue-lite FPS in Godot 4. The host runs the shared world and enemy AI, while each player’s movement stays responsive.',
+    text: 'A co-op rogue-lite FPS. The host runs the shared world and enemy AI, while each player’s movement stays responsive.',
     stack: 'Godot 4 · GDScript · Blender · Python',
   },
   {
     title: 'Client websites at SpiderIT',
-    tag: '2024',
+    year: '2024',
     text: 'At least five WordPress and Elementor sites in three months, including redesigns for Norfolk Broads Exteriors and LynnFrame.',
     stack: 'WordPress · Elementor',
+  },
+  {
+    title: 'Netmatters home page mirror',
+    year: '2024',
+    text: 'A rebuild of the Netmatters home page from the design, mobile-first and fully responsive.',
+    stack: 'HTML · Sass · JavaScript · jQuery · PHP',
+    href: 'https://github.com/KingZxi/osman-netmatters-homepage-mirror',
+  },
+  {
+    title: 'Email image pairing',
+    year: '2024',
+    text: 'Pull in random images, validate an email address and assign any number of images to it, then browse them per email.',
+    stack: 'JavaScript (ES modules) · Sass',
+    href: 'https://github.com/KingZxi/email-image-pairing',
+  },
+  {
+    title: 'Wall-running 3D shooter',
+    year: '2023',
+    text: 'A first-person prototype where you wall-run through a level shooting targets, scored on speed and accuracy. Gameplay in Blueprints, models and animation made in Maya.',
+    stack: 'Unreal Engine 4 · Blueprints · Maya',
   },
 ];

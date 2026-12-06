@@ -3,7 +3,13 @@ import { site } from '../data/site';
 const year = new Date().getFullYear();
 ---
 
-<footer class="mt-24 flex flex-col gap-2 border-t border-line py-8 text-sm text-muted sm:flex-row sm:justify-between dark:border-line-dark dark:text-muted-dark">
-  <p>© {year} {site.name}</p>
-  <p>Built with Astro and Tailwind CSS.</p>
+<footer class="mx-auto mt-10 max-w-6xl px-5 sm:px-8">
+  <div class="flex flex-col gap-3 border-t border-line py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+    <p>© {year} {site.name}. Built with Astro, React and Tailwind.</p>
+    <ul class="flex gap-5">
+      <li><a class="link" href={site.github}>GitHub</a></li>
+      <li><a class="link" href={site.linkedin}>LinkedIn</a></li>
+      <li><a class="link" href={`mailto:${site.email}`}>Email</a></li>
+    </ul>
+  </div>
 </footer>
