@@ -1,0 +1,37 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, summary, year, tags, repo, note } = project.data;
+const { Content } = await render(project);
+---
+
+<Base title={`${title} | Osman`} description={summary}>
+  <article class="pt-10">
+    <a href="/#projects" class="link text-sm">Back to projects</a>
+    <p class="label mt-10">{year}</p>
+    <h1 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
+    <p class="mt-4 text-lg text-muted dark:text-muted-dark">{summary}</p>
+    <ul class="mt-5 flex flex-wrap gap-2" aria-label="Tech used">
+      {tags.map((t) => <li class="label rounded bg-line/50 px-2 py-0.5 normal-case dark:bg-line-dark">{t}</li>)}
+    </ul>
+    <p class="mt-5 text-sm">
+      {repo && <a class="link" href={repo}>View the code on GitHub</a>}
+      {note && <span class="text-muted dark:text-muted-dark">{note}</span>}
+    </p>
+    <div class="prose-case mt-6">
+      <Content />
+    </div>
+  </article>
+</Base>

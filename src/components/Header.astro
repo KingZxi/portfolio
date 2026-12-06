@@ -1,0 +1,20 @@
+---
+import ThemeToggle from './ThemeToggle';
+
+const links = [
+  { href: '/#projects', label: 'Projects' },
+  { href: '/#experience', label: 'Experience' },
+  { href: '/#about', label: 'About' },
+  { href: '/#contact', label: 'Contact' },
+];
+---
+
+<header class="flex items-center justify-between py-6">
+  <a href="/" class="font-mono text-sm font-semibold">osman<span class="text-accent dark:text-accent-dark">_</span></a>
+  <nav aria-label="Main" class="flex items-center gap-4 text-sm sm:gap-6">
+    <ul class="hidden gap-6 sm:flex">
+      {links.map((l) => <li><a class="link" href={l.href}>{l.label}</a></li>)}
+    </ul>
+    <ThemeToggle client:load />
+  </nav>
+</header>

@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace;
+  --color-paper: #f5f3ee;
+  --color-ink: #1c1b19;
+  --color-muted: #5f5b54;
+  --color-line: #dcd7cc;
+  --color-accent: #1f6f4a;
+  --color-paper-dark: #141513;
+  --color-ink-dark: #e8e6e1;
+  --color-muted-dark: #a19d95;
+  --color-line-dark: #2c2e2a;
+  --color-accent-dark: #6fcf97;
+}
+
+@layer base {
+  html {
+    @apply bg-paper text-ink antialiased dark:bg-paper-dark dark:text-ink-dark;
+    scroll-behavior: smooth;
+  }
+  ::selection {
+    @apply bg-accent text-paper dark:bg-accent-dark dark:text-paper-dark;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent dark:outline-accent-dark;
+  }
+}
+
+@layer components {
+  .label {
+    @apply font-mono text-xs tracking-wide text-muted uppercase dark:text-muted-dark;
+  }
+  .link {
+    @apply underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-accent dark:decoration-line-dark dark:hover:decoration-accent-dark;
+  }
+  .prose-case h2 {
+    @apply mt-10 mb-3 text-lg font-semibold;
+  }
+  .prose-case p {
+    @apply mb-4 leading-relaxed text-ink/90 dark:text-ink-dark/90;
+  }
+}
