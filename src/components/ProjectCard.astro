@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import type { CollectionEntry } from 'astro:content';
 import ProjectCover from './ProjectCover.astro';
 
@@ -30,7 +31,7 @@ const num = String(index + 1).padStart(2, '0');
       )}
     </div>
     <h3 class="mt-3 font-display text-2xl font-semibold tracking-tight">
-      <a href={`/projects/${project.id}/`} class="after:absolute after:inset-0">{title}</a>
+      <a href={url(`/projects/${project.id}/`)} class="after:absolute after:inset-0">{title}</a>
     </h3>
     <p class="mt-2 leading-relaxed text-muted">{summary}</p>
     <ul class="mt-auto flex flex-wrap gap-2 pt-5" aria-label="Tech used">

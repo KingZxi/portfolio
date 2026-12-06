@@ -15,9 +15,10 @@ const facts = [
 
 <Base>
   <!-- Hero -->
-  <section class="relative">
+  <section>
+    <div class="relative">
     <div class="grid-bg pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
-    <div class="relative mx-auto max-w-6xl px-5 pt-16 pb-24 sm:px-8 sm:pt-28 sm:pb-32">
+    <div class="relative mx-auto max-w-6xl px-5 pt-16 pb-14 sm:px-8 sm:pt-28 sm:pb-20">
       <p class="reveal inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-sm text-muted">
         <span class="status-dot size-2 rounded-full bg-green-500"></span>
         Open to junior developer roles · {site.location}
@@ -35,8 +36,11 @@ const facts = [
         {site.cv && <a href={site.cv} class="rounded-full border border-line px-6 py-3 font-medium transition-colors hover:border-text">Download CV</a>}
         <a href="#contact" class="rounded-full border border-line px-6 py-3 font-medium transition-colors hover:border-text">Get in touch</a>
       </div>
+    </div>
+    </div>
 
-      <dl class="reveal mt-20 grid max-w-3xl grid-cols-3 gap-6 border-t border-line pt-8">
+    <div class="mx-auto max-w-6xl px-5 pb-24 sm:px-8 sm:pb-32">
+      <dl class="reveal mt-6 grid max-w-3xl grid-cols-3 gap-6 border-t border-line pt-8">
         {facts.map((f) => (
           <div>
             <dt class="sr-only">{f.small}</dt>

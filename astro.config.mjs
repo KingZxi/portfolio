@@ -4,8 +4,9 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  // Update this to the live URL once it's deployed
-  site: 'https://example.com',
+  // Defaults are for GitHub Pages. Set SITE_URL and BASE_PATH to host it somewhere else.
+  site: process.env.SITE_URL ?? 'https://kingzxi.github.io',
+  base: process.env.BASE_PATH ?? '/portfolio',
   integrations: [react(), sitemap()],
   vite: {
     plugins: [tailwindcss()],

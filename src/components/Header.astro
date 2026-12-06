@@ -1,16 +1,17 @@
 ---
+import { url } from '../lib/url';
 import ThemeToggle from './ThemeToggle';
 
 const links = [
-  { href: '/#work', label: 'Work', mobile: true },
-  { href: '/#experience', label: 'Experience', mobile: false },
-  { href: '/#about', label: 'About', mobile: true },
+  { href: url('/#work'), label: 'Work', mobile: true },
+  { href: url('/#experience'), label: 'Experience', mobile: false },
+  { href: url('/#about'), label: 'About', mobile: true },
 ];
 ---
 
 <header class="sticky top-0 z-40 border-b border-transparent bg-bg/80 backdrop-blur-md">
   <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
-    <a href="/" class="font-display text-lg font-semibold tracking-tight">
+    <a href={url('/')} class="font-display text-lg font-semibold tracking-tight">
       Osman<span class="text-accent">.</span>
     </a>
     <nav aria-label="Main" class="flex items-center gap-2 text-sm sm:gap-7">
@@ -20,9 +21,9 @@ const links = [
             <a class="transition-colors hover:text-text" href={l.href}>{l.label}</a>
           </li>
         ))}
-        <li class="sm:hidden"><a class="transition-colors hover:text-text" href="/#contact">Contact</a></li>
+        <li class="sm:hidden"><a class="transition-colors hover:text-text" href={url('/#contact')}>Contact</a></li>
       </ul>
-      <a href="/#contact" class="hidden rounded-full bg-text px-4 py-1.5 font-medium text-bg transition-transform hover:-translate-y-0.5 sm:inline-block">Contact</a>
+      <a href={url('/#contact')} class="hidden rounded-full bg-text px-4 py-1.5 font-medium text-bg transition-transform hover:-translate-y-0.5 sm:inline-block">Contact</a>
       <ThemeToggle client:load />
     </nav>
   </div>

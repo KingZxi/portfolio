@@ -1,4 +1,5 @@
 ---
+import { url } from '../../lib/url';
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
@@ -24,7 +25,7 @@ const { Content } = await render(project);
 
 <Base title={`${title} | Osman`} description={summary}>
   <article class="mx-auto max-w-6xl px-5 pt-10 sm:px-8">
-    <a href="/#work" class="text-sm text-muted transition-colors hover:text-accent">← All projects</a>
+    <a href={url('/#work')} class="text-sm text-muted transition-colors hover:text-accent">← All projects</a>
 
     <header class="mt-10 max-w-3xl">
       <p class="eyebrow">{year}</p>
@@ -55,7 +56,7 @@ const { Content } = await render(project);
       </div>
     </div>
 
-    <a href={`/projects/${next.id}/`} class="group mt-24 block border-t border-line pt-10">
+    <a href={url(`/projects/${next.id}/`)} class="group mt-24 block border-t border-line pt-10">
       <p class="eyebrow">Next project</p>
       <p class="mt-3 font-display text-3xl font-semibold tracking-tight transition-colors group-hover:text-accent sm:text-5xl">
         {next.data.title} <span class="inline-block transition-transform group-hover:translate-x-2">→</span>

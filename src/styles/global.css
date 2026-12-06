@@ -76,7 +76,7 @@
       linear-gradient(to right, var(--line) 1px, transparent 1px),
       linear-gradient(to bottom, var(--line) 1px, transparent 1px);
     background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, #000 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 75% at 30% 35%, #000 35%, transparent 100%);
   }
   .prose-case h2 {
     @apply mt-12 mb-4 font-display text-2xl font-semibold tracking-tight;
