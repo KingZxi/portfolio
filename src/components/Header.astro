@@ -2,9 +2,9 @@
 import ThemeToggle from './ThemeToggle';
 
 const links = [
-  { href: '/#work', label: 'Work' },
-  { href: '/#experience', label: 'Experience' },
-  { href: '/#about', label: 'About' },
+  { href: '/#work', label: 'Work', mobile: true },
+  { href: '/#experience', label: 'Experience', mobile: false },
+  { href: '/#about', label: 'About', mobile: true },
 ];
 ---
 
@@ -14,8 +14,13 @@ const links = [
       Osman<span class="text-accent">.</span>
     </a>
     <nav aria-label="Main" class="flex items-center gap-2 text-sm sm:gap-7">
-      <ul class="hidden gap-7 text-muted sm:flex">
-        {links.map((l) => <li><a class="transition-colors hover:text-text" href={l.href}>{l.label}</a></li>)}
+      <ul class="flex gap-4 text-muted sm:gap-7">
+        {links.map((l) => (
+          <li class:list={[!l.mobile && 'hidden sm:block']}>
+            <a class="transition-colors hover:text-text" href={l.href}>{l.label}</a>
+          </li>
+        ))}
+        <li class="sm:hidden"><a class="transition-colors hover:text-text" href="/#contact">Contact</a></li>
       </ul>
       <a href="/#contact" class="hidden rounded-full bg-text px-4 py-1.5 font-medium text-bg transition-transform hover:-translate-y-0.5 sm:inline-block">Contact</a>
       <ThemeToggle client:load />

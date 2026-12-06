@@ -5,6 +5,7 @@ year: '2025'
 tags: [Python, TensorFlow, Keras]
 order: 4
 note: University project.
+badge: Code not public
 ---
 
 ## The task

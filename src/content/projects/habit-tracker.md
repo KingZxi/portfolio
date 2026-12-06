@@ -5,6 +5,7 @@ year: '2026'
 tags: [Flutter, Dart, Riverpod, SQLite (Drift), Supabase]
 order: 1
 note: Private repo, demo available on request.
+badge: Private · demo on request
 ---
 
 ## The problem

@@ -12,6 +12,7 @@ const projects = defineCollection({
     order: z.number(),
     repo: z.url().optional(),
     note: z.string().optional(),
+    badge: z.string().optional(),
   }),
 });
 

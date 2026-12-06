@@ -12,8 +12,9 @@
   --text: #171614;
   --muted: #66625a;
   --line: #d9d3c5;
-  --accent: #e0531f;
-  --accent-soft: #e0531f1f;
+  --accent: #c2410c;
+  --accent-soft: #c2410c1a;
+  --on-accent: #ffffff;
 }
 
 .dark {
@@ -25,6 +26,7 @@
   --line: #2a2926;
   --accent: #ff6b35;
   --accent-soft: #ff6b3524;
+  --on-accent: #0e0e0d;
 }
 
 @theme inline {
@@ -39,6 +41,7 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
 }
 
 @layer base {

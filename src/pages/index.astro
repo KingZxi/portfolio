@@ -8,8 +8,8 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 
 const facts = [
   { big: 'First', small: 'BSc Computer Science' },
-  { big: '5+', small: 'client sites shipped' },
-  { big: '<12 wks', small: 'for a 16-week bootcamp' },
+  { big: '5+', small: 'client websites delivered' },
+  { big: '10+', small: 'projects built' },
 ];
 ---
 
@@ -31,7 +31,7 @@ const facts = [
         details that make them feel right.
       </p>
       <div class="reveal mt-10 flex flex-wrap gap-3">
-        <a href="#work" class="rounded-full bg-accent px-6 py-3 font-medium text-white transition-transform hover:-translate-y-0.5">See my work</a>
+        <a href="#work" class="rounded-full bg-accent px-6 py-3 font-medium text-on-accent transition-transform hover:-translate-y-0.5">See my work</a>
         {site.cv && <a href={site.cv} class="rounded-full border border-line px-6 py-3 font-medium transition-colors hover:border-text">Download CV</a>}
         <a href="#contact" class="rounded-full border border-line px-6 py-3 font-medium transition-colors hover:border-text">Get in touch</a>
       </div>
@@ -70,23 +70,29 @@ const facts = [
             <li class="border-b border-line">
               <Tag
                 href={p.href}
-                class:list={[
-                  'group -mx-4 grid gap-x-8 gap-y-2 rounded-lg px-4 py-6 md:grid-cols-[4rem_18rem_1fr_4rem] md:items-baseline',
-                  p.href && 'transition-colors hover:bg-surface',
-                ]}
+                class="group grid gap-x-8 gap-y-2 py-7 md:grid-cols-[4rem_18rem_1fr_7rem] md:items-baseline"
               >
                 <span class="font-mono text-sm text-muted">{p.year}</span>
                 <span class="flex flex-wrap items-center gap-3">
-                  <span class="font-display text-xl font-semibold tracking-tight">{p.title}</span>
+                  <span class:list={['font-display text-xl font-semibold tracking-tight transition-colors duration-200', p.href && 'group-hover:text-accent']}>
+                    {p.title}
+                  </span>
                   {p.tag && <span class="chip border-accent/40 text-accent">{p.tag}</span>}
                 </span>
                 <span>
-                  <span class="block leading-relaxed text-muted">{p.text}</span>
+                  <span class:list={['block leading-relaxed text-muted transition-colors duration-200', p.href && 'group-hover:text-text']}>{p.text}</span>
                   <span class="mt-2 block font-mono text-xs text-muted">{p.stack}</span>
                 </span>
-                <span class="text-sm text-muted md:text-right">
-                  {p.href ? <span class="transition-colors group-hover:text-accent">Code ↗</span> : null}
-                </span>
+                {p.href && (
+                  <span class="flex items-center gap-2 text-sm text-muted md:justify-end">
+                    <span class="transition-colors duration-200 group-hover:text-text">View code</span>
+                    <span class="grid size-8 place-items-center rounded-full border border-line transition-all duration-200 group-hover:border-accent group-hover:bg-accent group-hover:text-on-accent">
+                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-px group-hover:-translate-y-px">
+                        <path d="M3.5 8.5l5-5M4.5 3.5h4v4" />
+                      </svg>
+                    </span>
+                  </span>
+                )}
               </Tag>
             </li>
           );
